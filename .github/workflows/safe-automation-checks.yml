@@ -1,0 +1,47 @@
+name: NOKHBA Studio Safe Automation Checks
+
+on:
+  push:
+    branches: [main, "automation/**", "feature/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-safe-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate studio source (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify essential studio files
+        run: |
+          test -s README.md
+          test -s public/index.html
+          test -s public/studio.js
+          test -s public/studio.css
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check studio.js
+          node --check public/studio.js
+
+      - name: Confirm no production deploy step is configured here
+        run: |
+          echo "Read-only validation completed. This workflow does not deploy or publish."
