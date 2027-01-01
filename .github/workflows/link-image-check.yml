@@ -20,9 +20,12 @@ jobs:
   links-and-images:
     name: Check links and image URLs
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check links and images
         uses: lycheeverse/lychee-action@v2
@@ -30,8 +33,9 @@ jobs:
           args: >-
             --verbose
             --no-progress
-            --max-retries 2
-            --timeout 20
-            --accept 200,206,403,429
+            --root-dir .
+            --max-retries 3
+            --timeout 60
+            --accept 200,202,206,403,429
             .
           fail: true
