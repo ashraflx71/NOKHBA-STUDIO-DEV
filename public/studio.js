@@ -22,7 +22,7 @@ const NOKHBA_CONFIG = Object.freeze({
   workerUrl: "",
 
   // مسار فحص الصحة
-  healthPath: "/",
+  healthPath: "/health",
 
   // أقصى مدة انتظار للفحص
   timeout: 10000
